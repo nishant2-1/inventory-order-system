@@ -38,6 +38,13 @@ npm install
 npm run dev
 ```
 
+## Production
+- Use the included `.env.example` files in `backend/` and `frontend/` to configure runtime variables.
+- Build the frontend with `npm run build` and serve the output from a static web server.
+- Use the backend Dockerfile for production containers; it now enables `PYTHONUNBUFFERED` and runs Uvicorn with `--proxy-headers --workers 4`.
+- The backend should use a managed PostgreSQL database and secure credentials in production.
+- For production DB schema changes, migrate away from `Base.metadata.create_all()` and use Alembic migrations.
+
 ## Branches
 - `main`: primary development branch
 - `fix/errors`: contains workspace fixes and IDE settings to resolve Python import issues and workspace configuration
